@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { footerColumns } from "@/lib/site";
+import { footerColumns, social } from "@/lib/site";
 import { Emblem } from "./Logo";
 
 function Subscribe() {
@@ -35,6 +35,9 @@ function Subscribe() {
 export function Footer() {
   return (
     <footer className="footer">
+      <a href={social.instagram} target="_blank" rel="noopener noreferrer" className="label footer-social">
+        {social.handle}
+      </a>
       <Emblem className="footer-emblem" />
       <Subscribe />
       <div className="footer-cols">

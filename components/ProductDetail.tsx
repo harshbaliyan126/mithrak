@@ -3,10 +3,11 @@
 import { useState } from "react";
 import type { Product } from "@/lib/products";
 import { formatPrice } from "@/lib/site";
-import { Ambient } from "./Ambient";
 import { Bottle } from "./Bottle";
 import { ChevronDown } from "./Icons";
+import { ProductFilm } from "./ProductFilm";
 import { ProductMedia } from "./ProductMedia";
+import { Pillars } from "./ProductSections";
 import { useStore } from "./StoreProvider";
 
 function Accordion({ title, children }: { title: string; children: React.ReactNode }) {
@@ -35,7 +36,12 @@ function Still({ p, index, tilt }: { p: Product; index: number; tilt: number }) 
     );
   }
   return (
-    <div className="pdp-still" style={{ background: `linear-gradient(160deg, ${p.gradient[0]}, ${p.liquid})` }}>
+    <div
+      className="pdp-still"
+      style={{
+        background: `linear-gradient(160deg, ${p.gradient[0]}, ${p.liquid})`,
+      }}
+    >
       <div className="still-wrap" style={{ transform: `rotate(${tilt}deg)` }}>
         <Bottle liquid={p.liquid} name={`still-${p.slug}-${index}`} set={p.family === "Set"} className="still-bottle" />
       </div>
@@ -43,18 +49,26 @@ function Still({ p, index, tilt }: { p: Product; index: number; tilt: number }) 
   );
 }
 
-export function ProductDetail({ product: p }: { product: Product }) {
+/**
+ * Product page, laid out like lore.world: one continuous background; the buy box stays
+ * pinned in the right column through the product, the film and the philosophy section.
+ * `children` (By you, reviews) render below, on the same background.
+ */
+export function ProductDetail({ product: p, children }: { product: Product; children?: React.ReactNode }) {
   const { add, openDrawer } = useStore();
   const [size, setSize] = useState(p.sizes[0]);
 
   return (
     <div
       className={`pdp ${p.texture && p.textureTone === "light" ? "pdp-light" : ""}`}
-      style={{
-        background: p.texture
-          ? `url("${p.texture}") center / cover fixed`
-          : `linear-gradient(180deg, ${p.gradient[0]} 0%, ${p.gradient[1]} 100%)`,
-      }}
+      style={
+        {
+          "--pdp-bg": p.texture
+            ? `url("${p.texture}") center / cover fixed`
+            : `linear-gradient(180deg, ${p.gradient[0]} 0%, ${p.gradient[1]} 100%)`,
+          "--pdp-bg-wide": p.textureWide ? `url("${p.textureWide}") center / cover fixed` : undefined,
+        } as React.CSSProperties
+      }
     >
       <div className="pdp-cols">
         <aside className="pdp-left">
@@ -71,7 +85,13 @@ export function ProductDetail({ product: p }: { product: Product }) {
           </div>
 
           {/* Buy box repeats here on mobile, where the right column is hidden. */}
-          <BuyBox p={p} size={size} setSize={setSize} onAdd={() => (add(p.slug, size.label), openDrawer("cart"))} mobile />
+          <BuyBox
+            p={p}
+            size={size}
+            setSize={setSize}
+            onAdd={() => (add(p.slug, size.label), openDrawer("cart"))}
+            mobile
+          />
 
           <div className="pdp-story">
             <p>{p.description}</p>
@@ -95,14 +115,15 @@ export function ProductDetail({ product: p }: { product: Product }) {
           <Still p={p} index={3} tilt={0} />
         </div>
 
+        <ProductFilm product={p} />
+        <Pillars />
+
         <aside className="pdp-right">
           <BuyBox p={p} size={size} setSize={setSize} onAdd={() => (add(p.slug, size.label), openDrawer("cart"))} />
         </aside>
       </div>
 
-      <section className="pdp-film">
-        <Ambient video={p.video} colors={[p.gradient[1], p.gradient[0]]} />
-      </section>
+      {children}
     </div>
   );
 }

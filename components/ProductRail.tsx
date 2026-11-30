@@ -6,7 +6,16 @@ import { ChevronLeft, ChevronRight } from "./Icons";
 import { ProductCard } from "./ProductCard";
 
 /** Horizontally scrolling product row. Arrow buttons for mouse users (hidden on mobile via CSS). */
-export function ProductRail({ products }: { products: Product[] }) {
+export function ProductRail({
+  products,
+  label = "Featured products",
+  heading,
+}: {
+  products: Product[];
+  label?: string;
+  /** Optional heading shown above the row. */
+  heading?: React.ReactNode;
+}) {
   const track = useRef<HTMLDivElement>(null);
   const [canPrev, setCanPrev] = useState(false);
   const [canNext, setCanNext] = useState(true);
@@ -34,7 +43,8 @@ export function ProductRail({ products }: { products: Product[] }) {
   };
 
   return (
-    <section className="rail" aria-label="Featured products">
+    <section className={`rail ${heading ? "has-heading" : ""}`} aria-label={label}>
+      {heading}
       <div className="rail-inner">
         <div className="rail-track" ref={track} onScroll={update}>
           {products.map((p, i) => (

@@ -452,6 +452,7 @@ video {
 .media-img {
   object-fit: contain;
 }
+
 .media-placeholder {
   position: absolute;
   inset: 0;
@@ -1133,6 +1134,10 @@ video {
   place-items: center;
   padding-top: var(--header-h);
 }
+.pdp-hero-media {
+  position: absolute;
+  inset: 0;
+}
 .pdp-bottle {
   height: 340px;
   width: auto;
@@ -1142,7 +1147,7 @@ video {
   display: grid;
   justify-items: center;
   gap: 14px;
-  padding: 0 0 150px;
+  padding: 0 0 20px;
   text-align: center;
 }
 .pdp-story > p:first-child {
@@ -1188,14 +1193,13 @@ video {
 .pdp-still .media-img {
   object-fit: cover;
 }
-.still-bottle {
-  height: 300px;
-  width: auto;
+.pdp-notes-image {
+  padding: 80px 0;
 }
 .pdp-notes {
   display: grid;
   justify-items: center;
-  padding: 150px 0 140px;
+  padding: 80px 0 80px;
   text-align: center;
 }
 .pdp-notes .label {
@@ -1489,7 +1493,7 @@ video {
 
 @media (max-width: 900px) {
   :root {
-    --header-h: 64px;
+    --header-h: 30px;
   }
 
   /* Product page: one column. Buy box shows inline (right column hidden). */
@@ -1708,12 +1712,19 @@ video {
   .pdp-bottle {
     height: 300px;
   }
+  /* Photo sits inside the hero padding so it clears the header logo. */
+  .pdp-hero-media {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: 360px;
+  }
   .buy-mobile {
     display: grid;
     margin: 0 auto 80px;
   }
   .pdp-story {
-    padding-bottom: 90px;
+    padding-bottom: 50px;
   }
   .pdp-note {
     font-size: 34px;

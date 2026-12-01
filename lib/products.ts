@@ -40,6 +40,9 @@ export type Product = {
   textureTone?: "dark" | "light";
   /** Optional real product photos (put files in /public/products). */
   images?: string[];
+  /** Optional photo shown below the notes on the product page (file in /public/images).
+   *  Falls back to one of `notesImages`, picked by the product's place in the catalogue. */
+  notesImage?: string;
   /** Optional video for the homepage hero / product page (put files in /public/video). */
   video?: string;
 };
@@ -301,6 +304,22 @@ export const campaign: { slug: string; video?: string; zoom?: number; image?: st
 };
 /** Product thumbnails in the mobile menu. */
 export const menuSlugs = ["ritual-set", "discovery-set", "mare", "kos"];
+
+/** Photos in /public/images, shared out across products that don't set `notesImage`. */
+const notesImages = [
+  "/images/670237476_18403306156147788_7502654756036466757_n.jpg",
+  "/images/670490554_18403306144147788_3106994830553942985_n.jpg",
+  "/images/670740312_18403306168147788_4710095229591166951_n.jpg",
+  "/images/670391471_18403306135147788_6091803625482345829_n.jpg",
+  "/images/670529106_18403306105147788_732066646012315985_n.jpg",
+  "/images/670787238_18403306126147788_6996209067079540567_n.jpg",
+];
+
+export function getNotesImage(p: Product) {
+  if (p.notesImage) return p.notesImage;
+  const i = products.findIndex((x) => x.slug === p.slug);
+  return notesImages[Math.max(i, 0) % notesImages.length];
+}
 
 export function getProduct(slug: string) {
   return products.find((p) => p.slug === slug);

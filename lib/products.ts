@@ -33,6 +33,9 @@ export type Product = {
   /** Optional texture image (file in /public/textures): the product page background and the
    *  homepage card's hover background, in place of the gradients. */
   texture?: string;
+  /** Optional 16:9 version of the texture, used as the product page background on laptops and
+   *  desktops (wider than 900px). Falls back to `texture`. */
+  textureWide?: string;
   /** Whether the texture is mostly dark (white text on it, the default) or light (dark text). */
   textureTone?: "dark" | "light";
   /** Optional real product photos (put files in /public/products). */
@@ -70,7 +73,7 @@ export const products: Product[] = [
     images: ["/productRailImages/m4.png"],
     hoverGradient: ["#f6e6d8", "#e0a170"],
     texture: "/textures/kos-flowers.webp",
-    textureTone: "light",
+    textureWide: "/textures/kos-wide.webp",
   },
   {
     slug: "monsoon-letter",
@@ -140,6 +143,7 @@ export const products: Product[] = [
     images: ["/productRailImages/m2.png"],
     hoverGradient: ["#e8e8ea", "#9a9a9e"],
     texture: "/textures/eden-paper.webp",
+    textureWide: "/textures/eden-wide.webp",
     textureTone: "light",
   },
   {
@@ -165,7 +169,7 @@ export const products: Product[] = [
     images: ["/productRailImages/m3.png"],
     hoverGradient: ["#e5eef2", "#a9c1cb"],
     texture: "/textures/rusu-water.webp",
-    textureTone: "light",
+    textureWide: "/textures/rusu-wide.webp",
   },
   {
     slug: "sandal-smoke",
@@ -232,7 +236,8 @@ export const products: Product[] = [
     gradient: ["#c2b6b3", "#a97573"],
     images: ["/productRailImages/m1.png"],
     hoverGradient: ["#efe9d6", "#c9b48c"],
-    texture: "/textures/mare-forest.webp",
+    texture: "/textures/mare-mist.webp",
+    textureWide: "/textures/mare-mist-wide.webp",
   },
   {
     slug: "discovery-set",

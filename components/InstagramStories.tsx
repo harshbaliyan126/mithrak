@@ -32,10 +32,16 @@ function getLocalPosts(count: number): InstagramPost[] {
   }
 }
 
-/** "From Us to You": the account's six most-liked Instagram posts, images only. */
-export async function InstagramStories() {
+/** "From Us to You": the account's most-liked Instagram posts, images only. */
+export async function InstagramStories({
+  count = 6,
+  heading = 'From Us to You',
+}: {
+  count?: number;
+  heading?: string;
+} = {}) {
   const posts =
-    (await getTopInstagramPosts(6, social.handle)) ?? getLocalPosts(6);
+    (await getTopInstagramPosts(count, social.handle)) ?? getLocalPosts(count);
   const rows: InstagramPost[][] = [];
   for (let i = 0; i < posts.length; i += PER_ROW)
     rows.push(posts.slice(i, i + PER_ROW));
@@ -43,7 +49,7 @@ export async function InstagramStories() {
   return (
     <section className='stories'>
       <p className='label'>By you</p>
-      <h2 className='serif-heading'>From Us to You</h2>
+      <h2 className='serif-heading'>{heading}</h2>
       <br />
       <br />
       {/* Like lore.world: rows of three flex cells, each a padded div with the image centred inside. */}
@@ -56,14 +62,6 @@ export async function InstagramStories() {
           </div>
         ))}
       </div>
-      <a
-        href={social.instagram}
-        target='_blank'
-        rel='noopener noreferrer'
-        className='label'
-      >
-        {social.handle}
-      </a>
     </section>
   );
 }

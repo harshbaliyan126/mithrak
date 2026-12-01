@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import type { Product } from "@/lib/products";
+import Image from "next/image";
+import { getNotesImage, type Product } from "@/lib/products";
 import { formatPrice } from "@/lib/site";
 import { Bottle } from "./Bottle";
 import { ChevronDown } from "./Icons";
@@ -26,24 +27,12 @@ function Accordion({ title, children }: { title: string; children: React.ReactNo
   );
 }
 
-/** Placeholder editorial image: photo if provided, else a tinted bottle still life. */
-function Still({ p, index, tilt }: { p: Product; index: number; tilt: number }) {
-  if (p.images?.[index]) {
-    return (
-      <div className="pdp-still">
-        <ProductMedia product={p} index={index} sizes="(max-width: 900px) 100vw, 480px" />
-      </div>
-    );
-  }
+/** Lifestyle photo below the notes (from /public/images). */
+function NotesImage({ p }: { p: Product }) {
   return (
-    <div
-      className="pdp-still"
-      style={{
-        background: `linear-gradient(160deg, ${p.gradient[0]}, ${p.liquid})`,
-      }}
-    >
-      <div className="still-wrap" style={{ transform: `rotate(${tilt}deg)` }}>
-        <Bottle liquid={p.liquid} name={`still-${p.slug}-${index}`} set={p.family === "Set"} className="still-bottle" />
+    <div className="pdp-notes-image">
+      <div className="pdp-still">
+        <Image src={getNotesImage(p)} alt={p.name} fill sizes="(max-width: 900px) 100vw, 480px" className="media-img" />
       </div>
     </div>
   );
@@ -78,7 +67,9 @@ export function ProductDetail({ product: p, children }: { product: Product; chil
         <div className="pdp-center">
           <div className="pdp-hero">
             {p.images?.[0] ? (
-              <ProductMedia product={p} index={0} priority sizes="(max-width: 900px) 100vw, 480px" />
+              <div className="pdp-hero-media">
+                <ProductMedia product={p} index={0} priority sizes="(max-width: 900px) 100vw, 480px" />
+              </div>
             ) : (
               <Bottle liquid={p.liquid} name={`pdp-${p.slug}`} set={p.family === "Set"} className="pdp-bottle" />
             )}
@@ -100,8 +91,6 @@ export function ProductDetail({ product: p, children }: { product: Product; chil
             <Accordion title="Ingredients">{p.ingredients}</Accordion>
           </div>
 
-          <Still p={p} index={1} tilt={-8} />
-
           <div className="pdp-notes">
             <p className="label">Notes</p>
             {p.notes.map((n) => (
@@ -111,8 +100,7 @@ export function ProductDetail({ product: p, children }: { product: Product; chil
             ))}
           </div>
 
-          <Still p={p} index={2} tilt={6} />
-          <Still p={p} index={3} tilt={0} />
+          <NotesImage p={p} />
         </div>
 
         <ProductFilm product={p} />
